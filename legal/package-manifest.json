@@ -7,8 +7,8 @@
       "publicUrl": "https://flood-climb.netlify.app/privacy.html",
       "archiveUrl": "https://flood-climb.netlify.app/legal/privacy-v1.html",
       "contentUrl": "https://flood-climb.netlify.app/legal/privacy-v1.json",
-      "htmlSha256": "da4bd696c97a37d645e3b71fc54a963a1a6a175e9ed634b939701d519a4d12c3",
-      "jsonSha256": "8e7defec8c7c0319abf87a4c060651be5096d408a20419de2c43c36afb5931cb"
+      "htmlSha256": "9a2572cc9f1b0adf07f4f921cec5bb15ee019b6ba8363871d7b4522617821d33",
+      "jsonSha256": "d02814ddff06b004c724785eee40e3b4d99cbc31661a5a3acc090871d26159ca"
     },
     {
       "type": "terms",
@@ -16,8 +16,8 @@
       "publicUrl": "https://flood-climb.netlify.app/terms.html",
       "archiveUrl": "https://flood-climb.netlify.app/legal/terms-v1.html",
       "contentUrl": "https://flood-climb.netlify.app/legal/terms-v1.json",
-      "htmlSha256": "dda04ed1cd4fbaafca8359dc78be702c4844affb1c5a40a0dca6a55c6cd8b98e",
-      "jsonSha256": "9b3c1ab229cb79c9f89ca158c241879578da00ae5ec1761c5786ef34058a4c12"
+      "htmlSha256": "f7021dd0e9991610b01f9e33d26d075b3302966568c2ca5acc57b2eb55211ebc",
+      "jsonSha256": "8cbcb60cfdd8089c66532f5e7271a68669e09241d32c61e08e8f43e44e0f3c6c"
     }
   ]
 }
