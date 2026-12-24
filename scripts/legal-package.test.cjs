@@ -12,7 +12,7 @@ const archive = name => path.join(root, 'legal', name);
 function fixture() {
   const files = new Map(['privacy', 'terms'].map(type => [
     path.join(root, `${type}.html`),
-    `<meta name="legal-version" content="1"><meta name="legal-status" content="draft">` +
+    `<meta name="legal-version" content="${type === 'terms' ? '2' : '1'}"><meta name="legal-status" content="draft">` +
     `<main><p>${type} review draft</p><p><a href="/privacy.html">Privacy</a></p></main>`,
   ]));
   let writes = [];
@@ -60,7 +60,7 @@ test('packaged v1 text keeps URLs and check mode writes nothing', () => {
 test('a mismatched second document prevents all writes', () => {
   const f = fixture();
   f.run();
-  f.files.set(archive('terms-v1.html'), 'existing historical text');
+  f.files.set(archive('terms-v2.html'), 'existing historical text');
   assert.throws(() => f.run(), /Refusing to overwrite archive/);
   assert.equal(f.writes().length, 0);
 });
@@ -75,14 +75,13 @@ test('JSON archives are protected independently of HTML', () => {
   assert.equal(f.writes().length, 0);
 });
 
-test('explicit unreleased-v1 refresh updates draft copies together', () => {
+test('mixed versions prevent the unreleased-v1 refresh', () => {
   const f = fixture();
   f.run();
   const current = path.join(root, 'privacy.html');
   f.files.set(current, f.files.get(current).replace('privacy review draft', 'Changed privacy draft'));
-  f.run(['--refresh-unreleased-v1']);
-  assert.match(JSON.parse(f.files.get(archive('privacy-v1.json'))).content, /Changed privacy draft/);
-  f.run(['--check']);
+  assert.throws(() => f.run(['--refresh-unreleased-v1']), /restricted/);
+  assert.equal(f.writes().length, 0);
 });
 
 test('draft refresh cannot overwrite approved documents', () => {
@@ -119,10 +118,10 @@ test('relative navigation and images work in archives and app links stay absolut
   f.files.set(file, f.files.get(file).replace('/privacy.html', 'privacy.html') +
     '<footer><a href="index.html">Home</a><img src="background.jpg"></footer>');
   f.run();
-  const html = f.files.get(archive('terms-v1.html'));
+  const html = f.files.get(archive('terms-v2.html'));
   assert.match(html, /href="\.\.\/privacy.html"/);
   assert.match(html, /href="\.\.\/index.html"/);
   assert.match(html, /src="\.\.\/background.jpg"/);
-  const doc = JSON.parse(f.files.get(archive('terms-v1.json')));
+  const doc = JSON.parse(f.files.get(archive('terms-v2.json')));
   assert.match(doc.content, /https:\/\/flood-climb.netlify.app\/privacy.html/);
 });
