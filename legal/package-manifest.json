@@ -12,12 +12,12 @@
     },
     {
       "type": "terms",
-      "version": "1",
+      "version": "2",
       "publicUrl": "https://flood-climb.netlify.app/terms.html",
-      "archiveUrl": "https://flood-climb.netlify.app/legal/terms-v1.html",
-      "contentUrl": "https://flood-climb.netlify.app/legal/terms-v1.json",
-      "htmlSha256": "f7021dd0e9991610b01f9e33d26d075b3302966568c2ca5acc57b2eb55211ebc",
-      "jsonSha256": "8cbcb60cfdd8089c66532f5e7271a68669e09241d32c61e08e8f43e44e0f3c6c"
+      "archiveUrl": "https://flood-climb.netlify.app/legal/terms-v2.html",
+      "contentUrl": "https://flood-climb.netlify.app/legal/terms-v2.json",
+      "htmlSha256": "28ce48410415b60f2d799c5c4f797d6d579b74ae77a3b0537391d98c472d78ba",
+      "jsonSha256": "766a72fccece5c3da27b3d77d726e08585a71e847502864f88f4343d689fb186"
     }
   ]
 }

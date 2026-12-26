@@ -6,14 +6,15 @@ const path = require('node:path');
 const crypto = require('node:crypto');
 const root = path.resolve(__dirname, '..');
 const frontend = path.resolve(root, '../TowerClimberFE/src/legal');
-const versions = { privacy: '1', terms: '1' };
+const versions = { privacy: '1', terms: '2' };
 const base = 'https://flood-climb.netlify.app';
 const args = new Set(process.argv.slice(2));
 for (const arg of args) {
-  if (!['--check', '--refresh-unreleased-v1'].includes(arg)) throw Error(`Unknown option: ${arg}`);
+  if (!['--check', '--refresh-unreleased-v1', '--site-only'].includes(arg)) throw Error(`Unknown option: ${arg}`);
 }
 const checkOnly = args.has('--check');
 const refreshDrafts = args.has('--refresh-unreleased-v1');
+const siteOnly = args.has('--site-only');
 if (checkOnly && refreshDrafts) throw Error('Use --check separately from draft refresh.');
 const documents = [];
 const outputs = [];
@@ -59,8 +60,8 @@ for (const [type, version] of Object.entries(versions)) {
     contentUrl: doc.contentUrl, htmlSha256: hash(archived), jsonSha256: hash(json) });
   documents.push(doc);
 }
-outputs.push({ file: path.join(frontend, 'bundled.json'), text: JSON.stringify(documents, null, 2) + '\n' },
-  { file: path.join(root, 'legal/package-manifest.json'), text: JSON.stringify(manifest, null, 2) + '\n' });
+if (!siteOnly) outputs.push({ file: path.join(frontend, 'bundled.json'), text: JSON.stringify(documents, null, 2) + '\n' });
+outputs.push({ file: path.join(root, 'legal/package-manifest.json'), text: JSON.stringify(manifest, null, 2) + '\n' });
 // Validate ALL outputs before writing. Neither HTML nor JSON archives are silently overwritten.
 for (const output of outputs) {
   const exists = fs.existsSync(output.file);
